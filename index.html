@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>SmartConsole Web OS</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="boot">
+    <p>Booting SmartConsole Web OS...</p>
+</div>
+
+<div id="console" style="display:none;">
+    <div id="output"></div>
+    <input id="input" placeholder="Enter command..." autofocus />
+</div>
+
+<!-- IMPORTANT: type="module" -->
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

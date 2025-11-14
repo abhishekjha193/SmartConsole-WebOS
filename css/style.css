@@ -1,0 +1,52 @@
+body {
+    background: #000;
+    color: #00ff6a;
+    font-family: Consolas, monospace;
+    user-select: none;
+    margin: 0;
+    padding: 0;
+}
+
+#boot {
+    text-align: center;
+    margin-top: 200px;
+    font-size: 22px;
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.3; }
+}
+
+#console {
+    width: 70%;
+    margin: 50px auto;
+    border: 1px solid #00ff6a;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 20px #00ff6a33;
+    background: #050505;
+}
+
+#output {
+    height: 350px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    text-align: left;
+    padding-right: 5px;
+}
+
+#input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: #00ff6a;
+    font-size: 18px;
+}
+
+.cmd-hint {
+    color: #888;
+    font-style: italic;
+    font-size: 14px;
+}
