@@ -17,7 +17,16 @@ const commandList = [
 ];
 
 export function handleCommand(raw) {
+    const alias = {
+    "t": "time",
+    "n": "notes",
+    "ls": "todo list"
+};
+
     const cmd = raw.trim();
+    if (alias[cmd]) {
+    return handleCommand(alias[cmd]);
+}
     if (!cmd) return;
 
     // show what user typed
@@ -102,24 +111,13 @@ export function handleCommand(raw) {
 
 /** Suggest nearest command (very simple logic, no heavy maths) */
 function unknownWithSuggestion(cmd) {
-    print("Unknown command: '" + cmd + "'");
+    print("❓ Unknown command: '" + cmd + "'");
 
-    const base = cmd.toLowerCase();
-    let suggestion = null;
+    const possible = Object.keys(commands).find(c => c.startsWith(cmd[0]));
 
-    // find exact startsWith / contains match from known basic commands
-    const baseCommands = ["help", "time", "clear", "notes", "todo", "add", "delete"];
-    for (const c of baseCommands) {
-        if (c.startsWith(base) || base.startsWith(c) || c.includes(base) || base.includes(c)) {
-            suggestion = c;
-            break;
-        }
-    }
-
-    if (!suggestion) {
-        // if nothing found, just tell user to use help
-        print("Type 'help' to see list of commands.");
+    if (possible) {
+        print("👉 Did you mean: '" + possible + "' ?");
     } else {
-        print("Did you mean something like: '" + suggestion + "' ? (Type 'help' for full list.)");
+        print("Type 'help' for full list of commands.");
     }
 }
